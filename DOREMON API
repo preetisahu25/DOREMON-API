@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Doraemon API Example</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: #f0f8ff;
+    text-align: center;
+}
+
+.container{
+    margin-top: 50px;
+}
+
+button{
+    padding: 10px 20px;
+    background: #2196f3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover{
+    background: #0b7dda;
+}
+
+img{
+    margin-top: 20px;
+    width: 250px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>Doraemon Image Generator</h1>
+
+<button onclick="getDoraemon()">Get Doraemon</button>
+
+<br>
+<img id="doraemonImage" src="" alt="Doraemon Image">
+</div>
+
+<script>
+
+async function getDoraemon(){
+
+    try{
+
+        let response = await fetch("https://api.dicebear.com/7.x/bottts/svg?seed=doraemon");
+
+        let data = await response.text();
+
+        document.getElementById("doraemonImage").src =
+        "data:image/svg+xml;utf8," + encodeURIComponent(data);
+
+    }
+
+    catch(error){
+        alert("Error loading Doraemon");
+    }
+
+}
+
+</script>
+
+</body>
+</html>
